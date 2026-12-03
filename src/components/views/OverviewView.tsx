@@ -30,9 +30,12 @@ const experiences = [
     dates: "May 2026 – Aug 2026", logo: logoPath("workiva"),
     notes: [
       "Youngest Intern @ Workiva Summer 2026",
-      "AI Agentic Products under the Sustainability Strategy & Product Team, Solution Development",
       "Sole Undergraduate PM Intern",
     ],
+    project: {
+      description: "Contributed to Workiva’s ESRS Transition Agent, which suggests how sustainability reporting teams can update their metrics as European Sustainability Reporting Standards change.",
+      url: "https://support.workiva.com/hc/en-us/articles/43941557710868-Prepare-for-revised-European-Sustainability-Reporting-Standards-with-ESRS-Transition-Accelerator",
+    },
   },
   {
     title: "Research Assistant, LLM Safety & Evaluation", company: "Carnegie Mellon University", employment: "",
@@ -92,6 +95,14 @@ export default function OverviewView() {
               <p className="experience-dates">{experience.dates}</p>
             </header>
             <p className="experience-notes">{experience.notes.join(" / ")}</p>
+            {experience.project && (
+              <>
+                <p className="experience-notes">{experience.project.description}</p>
+                <a className="experience-link" href={experience.project.url}>
+                  <em>ARTICLE</em>
+                </a>
+              </>
+            )}
           </div>
         </article>
       ))}
