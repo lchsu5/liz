@@ -17,10 +17,9 @@ function getFieldErrors(form: HTMLFormElement) {
 }
 
 export default function ResumeView() {
-  const resumeUrl = new URL(`${import.meta.env.BASE_URL}Elizabeth_Hsu_Resume.pdf`, window.location.origin).href;
+  const resumeUrl = `${import.meta.env.BASE_URL}Elizabeth_Hsu_Resume.pdf?v=${import.meta.env.VITE_RESUME_REVISION}`;
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [errors, setErrors] = useState<ReturnType<typeof getFieldErrors>>();
-  const [showPdfLink, setShowPdfLink] = useState(false);
   const pending = useRef(false);
 
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
@@ -60,7 +59,6 @@ export default function ResumeView() {
       }
       const tab = window.open(resumeUrl, "_blank");
       if (tab) tab.opener = null;
-      setShowPdfLink(!tab);
       setStatus("saved");
     } catch {
       setStatus("error");
@@ -74,7 +72,7 @@ export default function ResumeView() {
       <main className="resume-view" aria-labelledby="resume-saved">
         <div className="resume-confirmation">
           <h1 id="resume-saved" role="status">Request saved</h1>
-          {showPdfLink && <a href={resumeUrl} target="_blank" rel="noopener noreferrer">Open resume</a>}
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer">Open resume</a>
           <button type="button" onClick={() => {
             setErrors(undefined);
             setStatus("idle");
