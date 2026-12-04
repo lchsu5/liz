@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { esrsTransitionAgentUrl } from "./workiva";
 import "./BeforeView.css";
 import handshakeLogo from "@/assets/handshake.jpg";
 import cmuLogo from "@/assets/cmu.webp";
@@ -24,17 +25,17 @@ const past: {
   company: string;
   title: string;
   dates: string;
-  note: string | string[];
+  notes: ReactNode[];
   logo: string;
 }[] = [
   {
     company: "Workiva",
     title: "Product Management Intern",
     dates: "May 2026 - August 2026",
-    note: [
-      "Youngest intern and sole undergraduate PM intern at Workiva, Summer 2026.",
-      "Built AI agentic products on the Sustainability Strategy and Product team, within Solution Development.",
-      "Owned the product lifecycle from discovery through launch for Fortune 500 finance teams.",
+    notes: [
+      <>Owned the <a href={esrsTransitionAgentUrl}>ESRS Transition Agent</a> from prototype to commercial launch as Workiva’s sole undergraduate PM intern. Built three Claude Code prototypes, secured executive approval and engineering resources, and led a four-person team.</>,
+      "Analyzed 10,500+ Salesforce accounts to identify 44 high-priority upsell opportunities for Digital Materiality Assessment.",
+      "Turned nine C-suite interviews across five industries into engineering requirements for four recurring customer problems.",
     ],
     logo: `${import.meta.env.BASE_URL}logos/workiva.png`,
   },
@@ -42,11 +43,9 @@ const past: {
   {
     company: "Handshake",
     title: "LLM & Multimodal AI Research Fellow",
-    dates: "Nov 2025 — Jun 2026",
-    note: [
-      "Collaborated with researchers to refine LLM capabilities by completing 100+ domain-specific evaluation tasks.",
-      "Analyzed multimodal inputs (image, audio, video, text) to identify inconsistent reasoning and edge-case behavior.",
-      "Delivered 150+ pieces of decision-oriented feedback by synthesizing recurring failure patterns and edge cases into actionable recommendations used across training cycles.",
+    dates: "Nov 2025 — May 2026",
+    notes: [
+      "Completed 100+ AI evaluations across image, audio, video, and text. Delivered 150+ structured findings on reasoning errors, hallucinations, and edge cases to inform model improvements.",
     ],
     logo: handshakeLogo,
   },
@@ -54,20 +53,19 @@ const past: {
     company: "Carnegie Mellon University",
     title: "Undergraduate Research Assistant — LLM Safety & Evaluation",
     dates: "Mar 2026 — May 2026",
-    note: [
-      "Analyze results to assess the robustness of current LLM safety testing methods and find gaps in risk detection.",
-      "Evaluated 5,000+ adversarial prompts across 50 LLM safety benchmarks using a structured scoring framework to assess alignment, misuse risk, and policy compliance.",
+    notes: [
+      "Built a data pipeline that curated 1,800 adversarial prompts from 18 benchmarks for a team dataset of 5,500+ prompts.",
+      "Evaluated test sets across 55 benchmarks to identify gaps in how they measure model refusals and guardrail failures.",
     ],
     logo: cmuLogo,
   },
   {
     company: "SuperWorld",
-    title: "Product Manager Intern",
+    title: "Product Management Intern",
     dates: "Feb 2026 — May 2026",
-    note: [
-      "Defined product roadmap for geospatial AI platform by analyzing user behavior across 3+ social map platforms.",
-      "Conducted user interviews and behavioral analysis to prioritize features improving retention and engagement.",
-      "Coordinated cross-functional development across engineering and design to ship MVP features on schedule.",
+    notes: [
+      "Led discovery and launch for mobile onboarding improvements and Trip History, using 20+ user interviews and funnel data to set priorities.",
+      "Prioritized product changes that contributed to a 15% increase in 30-day retention.",
     ],
     logo: superworldLogo,
   },
@@ -75,10 +73,9 @@ const past: {
     company: "Consortium Research Group",
     title: "FIG Analyst",
     dates: "Jun 2025 — Aug 2025",
-    note: [
-      "Modeled 5 and 10-year DCFs and comps for PYPL & HOOD, evaluating key revenue and macro sensitivity.",
-      "Developed 5 theses on crypto M&A and super-app competition, supporting coverage with 10+ models.",
-      "Quantified earnings sensitivity to Fed policy and regulations, stress-testing models under multiple scenarios.",
+    notes: [
+      "Built 10+ financial models, including five- and ten-year valuations for PayPal and Robinhood, and stress-tested earnings against interest rate and regulatory scenarios.",
+      "Developed five investment theses covering crypto M&A and competition among fintech platforms.",
     ],
     logo: consortiumLogo,
   },
@@ -86,7 +83,7 @@ const past: {
     company: "Project Destined",
     title: "Real Estate Private Equity Intern",
     dates: "May 2025 — Oct 2025",
-    note: [
+    notes: [
       "Modeled cash flows, IRR, and sensitivity for 5+ multifamily assets, identifying $2M+ in value creation potential.",
       "Built DCFs highlighting two deals with projected 15–20% IRR, supporting investment committee reviews.",
       "Synthesized market, leasing, and sponsor analysis into investor memos and presented findings to professionals.",
@@ -95,12 +92,11 @@ const past: {
   },
   {
     company: "EY",
-    title: "Sustainability Consultant Intern",
-    dates: "May 2024 — Aug 2024",
-    note: [
-      "Engineered an ESG integration roadmap, mitigating a 25% noncompliance risk against global standards.",
-      "Created two circular-economy product models for a fashion client that lowered client water consumption by 24%.",
-      "Synthesized ESG data into 16-slide C-suite brief, securing adoption of three firmwide sustainability initiatives.",
+    title: "Management Consulting Intern",
+    dates: "May 2024 — Jun 2024",
+    notes: [
+      "Proposed a clothing rental subscription and a peer-to-peer resale marketplace for a global fashion retailer.",
+      "Modeled potential reductions of 24% in water use, 6% in energy use, and 3% in carbon emissions, and presented the business cases to EY.",
     ],
     logo: eyLogo,
   },
@@ -108,17 +104,16 @@ const past: {
     company: "Deloitte",
     title: "Academy Attendant",
     dates: "Jul 2024",
-    note: "Selected participant — case studies, professional skills, and partner shadowing.",
+    notes: ["Completed case studies and shadowed a Deloitte partner as an academy participant."],
     logo: deloitteLogo,
   },
   {
     company: "Kumon North America",
     title: "Teacher, Receptionist & Translator",
     dates: "Feb 2023 — Apr 2025",
-    note: [
-      "Tutored 28 students in English & Math daily, increasing test scores by 18% across 5 grade levels.",
-      "Managed scheduling & billing for 300+ students, streamlined processes to lower admin errors 30%.",
-      "Interpreted Mandarin for 20+ families in parent meetings, improving the implementation of student plans.",
+    notes: [
+      "Tutored 28 students daily in math and English, contributing to an 18% increase in test scores across five grade levels.",
+      "Managed scheduling and billing for 300+ students and improved workflows that cut administrative errors by 30%.",
     ],
     logo: kumonLogo,
   },
@@ -158,7 +153,7 @@ export default function BeforeView() {
               </button>
               <div className="past-role-panel" id={panelId} aria-hidden={!open}><div>
                 <div className="past-role-details">
-                  <ul>{(Array.isArray(role.note) ? role.note : [role.note]).map(note => <li key={note}>{note}</li>)}</ul>
+                  <ul>{role.notes.map((note, noteIndex) => <li key={noteIndex}>{note}</li>)}</ul>
                 </div>
               </div></div>
             </article>;

@@ -14,7 +14,7 @@ const roles = [
     "title": "Student Ambassador",
     "team": "Campus Innovation & Developer Engagement",
     "details": [
-      "Selected as 1 of 100 students from 35,000+ applicants for Google's founding U.S. cohort. Spent three days at Google HQ learning from product leaders, and create opportunities for CMU students to explore and build with Google's AI tools."
+      "Selected as 1 of 100 ambassadors from 35,000+ applicants for Google’s first U.S. cohort. Reached 450+ students through Gemini and Google AI Studio workshops, demos, and campus events. Built a campus community of 80 Slack members and 165 Instagram followers."
     ]
   },
   {
@@ -23,7 +23,7 @@ const roles = [
     "title": "Incoming Sales Development Intern",
     "team": "Account Intelligence & Sales Development",
     "details": [
-      "Joining Workiva remotely for Spring 2027 to research prospective accounts, identify key contacts and business needs, and organize account intelligence. Will collaborate on outreach and engagement strategies, supporting sales pipeline growth with accurate research and product knowledge."
+      "Joining Workiva in Spring 2027 to research and segment enterprise accounts, qualify prospects, and support targeted outreach and pipeline development."
     ]
   },
   {
@@ -33,7 +33,7 @@ const roles = [
     "url": "https://www.instagram.com/reel/DfpizymTHh6/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
     "team": "Division of Enrollment Management",
     "details": [
-      "Part-time Brand and Marketing Ambassador with CMU's Division of Enrollment Management."
+      "Create social content for Carnegie Mellon’s Division of Enrollment Management."
     ]
   },
   {
@@ -42,7 +42,7 @@ const roles = [
     "title": "Campus Canvassador",
     "team": "Campus Canvassadors Program (United States)",
     "details": [
-      "1 of 2 ambassadors at CMU. Program activities include workshops, campus events, and creative collaborations with student organizations, alongside sharing tutorials and resources. Opportunities include exchanging product feedback and proposing campus events for Canva Community Fund support."
+      "One of two Canva ambassadors at CMU, supporting campus workshops and creative collaborations with student organizations."
     ]
   },
   {
@@ -51,7 +51,7 @@ const roles = [
     "title": "Ambassador",
     "team": "Student Ambassador Program",
     "details": [
-      "First Adobe ambassador at CMU. The program centers on helping students explore Adobe tools through hands-on workshops, creative events, and student-group collaborations. Campus outreach includes sharing design tips, templates, and social content for coursework, clubs, and career projects."
+      "First Adobe ambassador at CMU, helping students explore Adobe tools through workshops, creative events, and student organization collaborations."
     ]
   },
   {
@@ -60,7 +60,15 @@ const roles = [
     "title": "Campus Lead",
     "team": "Campus Leaders Program",
     "details": [
-      "1 of 5 CMU campus leads. The program focuses on helping peers learn and use Notion through campus events, student-organization partnerships, templates, and social content. Campus Leaders collaborate with one another and Notion's Community Team to build student communities."
+      "One of five Notion Campus Leads at CMU, helping students use Notion through campus events, student organization partnerships, and templates."
+    ]
+  },
+  {
+    "company": "Depop",
+    "dates": "February 2024 - Present",
+    "title": "Independent E-Commerce Seller",
+    "details": [
+      "Generated $10,000+ in revenue across 100+ transactions. Manage sourcing, pricing, listings, and fulfillment, earning Gold shipping status and 100+ five-star reviews."
     ]
   }
 ];
@@ -110,9 +118,9 @@ export default function PresentView() {
   <h2 className="lab" id="present-leadership">Campus leadership</h2>
   <div className="leadership-body"><p className="leadership-intro">Involvement across product, culture, and venture at CMU.</p>
   <div className="cols">
-  <article className="lc"><div className="im"><img alt="BTG team" src={btgPhoto} loading="lazy" /></div><div className="bd"><div className="og">Business Technology Group</div><div className="rr"><div><b>Head of Outreach</b> <span className="gl">· 2026–27</span></div><div><b>Product Analyst</b> <span className="gl">· 2025–26</span></div></div><ul><li>Selected as 1 of 2 freshmen to build CMUsed, a secondhand marketplace addressing resale friction on campus.</li><li>Led cross-functional feature development with engineers and designers, refining listing flow and search UX.</li></ul></div></article>
+  <article className="lc"><div className="im"><img alt="BTG team" src={btgPhoto} loading="lazy" /></div><div className="bd"><div className="og">Business Technology Group</div><div className="rr"><div><b>Head of Outreach</b> <span className="gl">· 2026–27</span></div><div><b>Product Analyst</b> <span className="gl">· 2025–26</span></div></div><ul><li>Led product strategy and launch for CMUsed, CMU’s peer-to-peer resale marketplace, and owned the roadmap and first release.</li><li>Attracted 2,000+ users in the first week. The marketplace reached $22K in total sales, with about half of listings selling.</li></ul></div></article>
   <article className="lc"><div className="im"><img alt="Taiwanese Student Association team" src={tsaPhoto} loading="lazy" /></div><div className="bd"><div className="og">Taiwanese Student Association</div><div className="rr"><div><b>Public Relations Chair</b> <span className="gl">· 2026–27</span></div><div><b>Freshman Representative</b> <span className="gl">· 2025–26</span></div></div><ul><li>Coordinated Culture Night logistics for 300+ attendees, aligning 20+ student organizations.</li><li>Planned and executed a 40+ person ski trip, managing transportation, budgeting, and ops.</li></ul></div></article>
-  <article className="lc"><div className="im"><img alt="Foundry by ScottyLabs team at the CMU sign" src={foundryPhoto} loading="lazy" /></div><div className="bd"><div className="og">Foundry by ScottyLabs</div><div className="rr"><div><b>Talent Subcommittee Chair, Executive Board</b> <span className="gl">· 2026–27</span></div></div><ul><li>Designed a 7-category framework analyzing critical venture metrics to identify high-signal builders.</li><li>Facilitated founder referrals to a16z, Sequoia, and Khosla — supporting $11M raised over 8 months.</li></ul></div></article>
+  <article className="lc"><div className="im"><img alt="Foundry by ScottyLabs team at the CMU sign" src={foundryPhoto} loading="lazy" /></div><div className="bd"><div className="og">Foundry by ScottyLabs</div><div className="rr"><div><b>Talent Subcommittee Chair, Executive Board</b> <span className="gl">· 2026–27</span></div></div><ul><li>Designed a seven-category framework to evaluate founders and startups for accelerator admission.</li><li>Supported founders who collectively raised $11M in venture funding and facilitated introductions to a16z, Sequoia, and Khosla Ventures.</li></ul></div></article>
 </div>
   </div>
 </section>

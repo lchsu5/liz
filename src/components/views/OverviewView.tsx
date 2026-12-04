@@ -5,6 +5,7 @@ import eyLogo from "@/assets/ey.jpg";
 import { useOverviewEffects } from "./useOverviewEffects";
 import { useHeroPhotoTrail } from "./useHeroPhotoTrail";
 import LatestBuild from "./LatestBuild";
+import { esrsTransitionAgentUrl } from "./workiva";
 import "./OverviewView.css";
 
 const logoPath = (name: string) => `${import.meta.env.BASE_URL}logos/${name}.png`;
@@ -13,7 +14,7 @@ const experiences = [
   {
     title: "Ambassador", company: "Google", employment: "Part-time",
     dates: "Aug 2026 – Present", logo: logoPath("google"),
-    notes: ["0.003% AR", "Founding Cohort"],
+    notes: ["1 of 100 selected from 35,000+ applicants", "Reached 450+ students through Google AI workshops and events"],
   },
   {
     title: "Campus Lead", company: "Notion", employment: "",
@@ -23,31 +24,28 @@ const experiences = [
   {
     title: "Sales Development", company: "Workiva", employment: "",
     dates: "Jan 2027 – May 14, 2027", logo: logoPath("workiva"),
-    notes: ["Spring 2027 Intern", "Account Intelligence"],
+    notes: ["Incoming Spring 2027 intern supporting enterprise prospect research and pipeline development"],
   },
   {
     title: "Product Management Intern", company: "Workiva", employment: "Internship",
     dates: "May 2026 – Aug 2026", logo: logoPath("workiva"),
     notes: [
-      "Youngest Intern @ Workiva Summer 2026",
-      "Sole Undergraduate PM Intern",
+      "Sole undergraduate product management intern",
+      "Identified 44 upsell opportunities across 10,500+ Salesforce accounts",
     ],
-    project: {
-      description: "Contributed to Workiva’s ESRS Transition Agent, which suggests how sustainability reporting teams can update their metrics as European Sustainability Reporting Standards change.",
-      url: "https://support.workiva.com/hc/en-us/articles/43941557710868-Prepare-for-revised-European-Sustainability-Reporting-Standards-with-ESRS-Transition-Accelerator",
-    },
+    project: true,
   },
   {
     title: "Research Assistant, LLM Safety & Evaluation", company: "Carnegie Mellon University", employment: "",
     dates: "Mar 2026 – May 2026", logo: cmuLogo,
     location: "Pittsburgh, Pennsylvania, United States",
-    notes: ["Paid Research Assistant Working with Professor Derek Leben on LLM Safety"],
+    notes: ["Curated 1,800 adversarial prompts across 18 LLM safety benchmarks"],
   },
   {
     title: "Management Consulting Intern", company: "EY", employment: "Internship",
-    dates: "May 2024 – Aug 2024", logo: eyLogo,
+    dates: "May 2024 – Jun 2024", logo: eyLogo,
     location: "Orange County, California, United States",
-    notes: ["Sustainability, Circular Economy"],
+    notes: ["Proposed two circular retail models with projected water savings of up to 24%"],
   },
 ];
 
@@ -96,12 +94,9 @@ export default function OverviewView() {
             </header>
             <p className="experience-notes">{experience.notes.join(" / ")}</p>
             {experience.project && (
-              <>
-                <p className="experience-notes">{experience.project.description}</p>
-                <a className="experience-link" href={experience.project.url}>
-                  <em>ARTICLE</em>
-                </a>
-              </>
+              <p className="experience-notes">
+                Led a four-person team to launch the <a className="experience-link" href={esrsTransitionAgentUrl}>ESRS Transition Agent</a>, which helps sustainability teams update reporting metrics as standards change.
+              </p>
             )}
           </div>
         </article>
