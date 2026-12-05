@@ -95,7 +95,7 @@ export default function OverviewView() {
             <p className="experience-notes">{experience.notes.join(" / ")}</p>
             {experience.project && (
               <p className="experience-notes">
-                Led a four-person team to launch the <a className="experience-link" href={esrsTransitionAgentUrl}>ESRS Transition Agent</a>, which helps sustainability teams update reporting metrics as standards change.
+                Led a four-person team to launch the <a className="experience-link" href={esrsTransitionAgentUrl} target="_blank" rel="noopener noreferrer">ESRS Transition Agent</a>, which helps sustainability teams update reporting metrics as standards change.
               </p>
             )}
           </div>

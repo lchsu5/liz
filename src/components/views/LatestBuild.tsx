@@ -35,7 +35,7 @@ export default function LatestBuild() {
           <div className="cmused-preview">
             {reducedMotion ? <img className="project-film" src={`${import.meta.env.BASE_URL}cmused-preview.jpg`} alt="CMUsed sign-in screen" /> : <video className="project-film" autoPlay muted loop playsInline preload="metadata" poster={`${import.meta.env.BASE_URL}cmused-preview.jpg`} aria-label="CMUsed prototype journey from sign-in to contacting a seller">
               <source src={`${import.meta.env.BASE_URL}cmused-journey-v4.webm`} type="video/webm" />
-              Your browser does not support embedded video. <a href={`${import.meta.env.BASE_URL}cmused-journey-v4.webm`}>Download the CMUsed demo</a>.
+              Your browser does not support embedded video. <a href={`${import.meta.env.BASE_URL}cmused-journey-v4.webm`} target="_blank" rel="noopener noreferrer">Download the CMUsed demo</a>.
             </video>}
           </div>
           <div className="cmused-description">

@@ -34,7 +34,7 @@ const past: {
     title: "Product Management Intern",
     dates: "May 2026 - August 2026",
     notes: [
-      <>Owned the <a href={esrsTransitionAgentUrl}>ESRS Transition Agent</a> from prototype to commercial launch as Workiva’s sole undergraduate PM intern. Built three Claude Code prototypes, secured executive approval and engineering resources, and led a four-person team.</>,
+      <>Owned the <a href={esrsTransitionAgentUrl} target="_blank" rel="noopener noreferrer">ESRS Transition Agent</a> from prototype to commercial launch as Workiva’s sole undergraduate PM intern. Built three Claude Code prototypes, secured executive approval and engineering resources, and led a four-person team.</>,
       "Analyzed 10,500+ Salesforce accounts to identify 44 high-priority upsell opportunities for Digital Materiality Assessment.",
       "Turned nine C-suite interviews across five industries into engineering requirements for four recurring customer problems.",
       "Designed a three-tier agent with human approval and a six-scenario evaluation covering output reliability and exception handling.",
