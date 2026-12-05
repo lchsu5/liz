@@ -26,6 +26,7 @@ const past: {
   title: string;
   dates: string;
   notes: ReactNode[];
+  publications?: { title: string; url: string; date: string }[];
   logo: string;
 }[] = [
   {
@@ -36,6 +37,8 @@ const past: {
       <>Owned the <a href={esrsTransitionAgentUrl}>ESRS Transition Agent</a> from prototype to commercial launch as Workiva’s sole undergraduate PM intern. Built three Claude Code prototypes, secured executive approval and engineering resources, and led a four-person team.</>,
       "Analyzed 10,500+ Salesforce accounts to identify 44 high-priority upsell opportunities for Digital Materiality Assessment.",
       "Turned nine C-suite interviews across five industries into engineering requirements for four recurring customer problems.",
+      "Designed a three-tier agent with human approval and a six-scenario evaluation covering output reliability and exception handling.",
+      "Benchmarked 20 enterprise filers and eight software competitors, then presented four platform gaps and recommended fixes to leadership.",
     ],
     logo: `${import.meta.env.BASE_URL}logos/workiva.png`,
   },
@@ -45,7 +48,8 @@ const past: {
     title: "LLM & Multimodal AI Research Fellow",
     dates: "Nov 2025 — May 2026",
     notes: [
-      "Completed 100+ AI evaluations across image, audio, video, and text. Delivered 150+ structured findings on reasoning errors, hallucinations, and edge cases to inform model improvements.",
+      "Completed 100+ domain-specific AI evaluations across image, audio, video, and text, assessing reasoning, instruction following, and reliability.",
+      "Delivered 150+ pieces of structured feedback that turned recurring hallucinations and reasoning errors into recommendations for model improvements.",
     ],
     logo: handshakeLogo,
   },
@@ -55,7 +59,8 @@ const past: {
     dates: "Mar 2026 — May 2026",
     notes: [
       "Built a data pipeline that curated 1,800 adversarial prompts from 18 benchmarks for a team dataset of 5,500+ prompts.",
-      "Evaluated test sets across 55 benchmarks to identify gaps in how they measure model refusals and guardrail failures.",
+      "Evaluated 100-sample test sets across 55 benchmarks to identify gaps in how they measure model refusals and guardrail failures.",
+      "Documented inconsistencies in harm categories and benchmark methods to inform more reliable evaluations.",
     ],
     logo: cmuLogo,
   },
@@ -66,6 +71,7 @@ const past: {
     notes: [
       "Led discovery and launch for mobile onboarding improvements and Trip History, using 20+ user interviews and funnel data to set priorities.",
       "Prioritized product changes that contributed to a 15% increase in 30-day retention.",
+      "Benchmarked three social mapping platforms and worked with designers on Figma wireframes and mobile user flows.",
     ],
     logo: superworldLogo,
   },
@@ -74,8 +80,21 @@ const past: {
     title: "FIG Analyst",
     dates: "Jun 2025 — Aug 2025",
     notes: [
-      "Built 10+ financial models, including five- and ten-year valuations for PayPal and Robinhood, and stress-tested earnings against interest rate and regulatory scenarios.",
+      "Built 10+ financial models, including five- and ten-year discounted cash flow models and comparable-company analyses for PayPal and Robinhood.",
       "Developed five investment theses covering crypto M&A and competition among fintech platforms.",
+      "Stress-tested earnings against changes in Federal Reserve policy, interest rates, and financial regulation.",
+    ],
+    publications: [
+      {
+        title: "Initiating Coverage: Robinhood Markets Inc ($HOOD), HOODwinked by Volatility",
+        url: "https://img1.wsimg.com/blobby/go/8e924f18-56ea-46dd-b6c6-88a90daad411/HOOD_Report.pdf",
+        date: "Aug 25, 2025",
+      },
+      {
+        title: "Initiating Coverage: PayPal Holdings Inc ($PYPL), How PayPal is Reinventing Itself from Checkout to Crypto",
+        url: "https://img1.wsimg.com/blobby/go/8e924f18-56ea-46dd-b6c6-88a90daad411/PayPal%20Report%20Final%20Draft%20%281%29.pdf",
+        date: "Jul 23, 2025",
+      },
     ],
     logo: consortiumLogo,
   },
@@ -97,6 +116,7 @@ const past: {
     notes: [
       "Proposed a clothing rental subscription and a peer-to-peer resale marketplace for a global fashion retailer.",
       "Modeled potential reductions of 24% in water use, 6% in energy use, and 3% in carbon emissions, and presented the business cases to EY.",
+      "Compared implementation costs and recurring revenue potential in Excel and reviewed privacy and textile regulations across several markets.",
     ],
     logo: eyLogo,
   },
@@ -114,6 +134,7 @@ const past: {
     notes: [
       "Tutored 28 students daily in math and English, contributing to an 18% increase in test scores across five grade levels.",
       "Managed scheduling and billing for 300+ students and improved workflows that cut administrative errors by 30%.",
+      "Interpreted Mandarin for 20+ families during parent meetings to support individual learning plans.",
     ],
     logo: kumonLogo,
   },
@@ -154,6 +175,21 @@ export default function BeforeView() {
               <div className="past-role-panel" id={panelId} aria-hidden={!open}><div>
                 <div className="past-role-details">
                   <ul>{role.notes.map((note, noteIndex) => <li key={noteIndex}>{note}</li>)}</ul>
+                  {role.publications && (
+                    <div className="past-publications">
+                      <h3>Published research</h3>
+                      <ul>{role.publications.map(publication => (
+                        <li key={publication.url}>
+                          <div>
+                            <div>{publication.title}</div>
+                            <span className="past-publication-date">{publication.date}</span>
+                          </div>
+                          <a href={publication.url} target="_blank" rel="noopener noreferrer"
+                            aria-label={`View publication: ${publication.title}`}>View publication</a>
+                        </li>
+                      ))}</ul>
+                    </div>
+                  )}
                 </div>
               </div></div>
             </article>;
